@@ -3,11 +3,13 @@ import axios from "axios";
 const containerVideos = document.querySelector(".videos__container");
 
 async function buscarEMostrarVideos() {
-  const urlVideos = import.meta.env.PROD
-    ? "https://gist.githubusercontent.com/antonio-evaldo/e8a63621b51c883931eb3fa3a3eca990/raw/12f5c46ee6dd00d03c051adadaf341e06452cea0/videos.txt"
-    : "http://localhost:3001/videos";
+  const urlVideos = import.meta.env.VITE_URL_VIDEOS;
 
-  console.log("URL dos vídeos:", urlVideos);
+  // const urlVideos = import.meta.env.PROD
+  //   ? "https://gist.githubusercontent.com/antonio-evaldo/e8a63621b51c883931eb3fa3a3eca990/raw/12f5c46ee6dd00d03c051adadaf341e06452cea0/videos.txt"
+  //   : "http://localhost:3001/videos"; // import.meta.env.PROD é uma variável de ambiente que indica se o código está rodando em produção ou desenvolvimento.
+  //                                     // Se estiver em produção, usa a URL do Gist; caso contrário, usa a URL local do servidor JSON. Isso permite que o código funcione corretamente em ambos os ambientes sem precisar de alterações manuais.
+
   try {
     const resposta = await axios.get(urlVideos);
 
